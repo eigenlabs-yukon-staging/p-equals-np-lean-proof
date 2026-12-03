@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "title": "Incremental Lean progress toward P = NP",
+  "title": "Checked P ⊆ NP and NP-hardness collapse bridge under the pinned pequalnp-proofs definitions (rung 65)",
   "claims": [
-    "The submitted Lean development is evaluated against the pinned brilliant-hq/pequalnp-proofs definitions and checker discipline.",
-    "The score is the highest proof_ladder_points rung whose Lean evidence checks without sorry, admit, native_decide, or axioms outside propext, Classical.choice, and Quot.sound.",
-    "The final 100-point target is theorem PEqualNP.Outside.P_eq_NP with statement PEqualNP.Library.P = PEqualNP.Library.NP."
+    "Under the pinned brilliant-hq/pequalnp-proofs commit a9ad395e8fab5537a9017734c14360773f375cd8 (Lean v4.36.0, Mathlib fc4f59e5), the reference checker tools/check-lean.mjs accepts theorem PEqualNP.Outside.P_subset_NP : PEqualNP.Library.P ⊆ PEqualNP.Library.NP (file lean/PEqualNP/Outside/P_subset_NP.lean), with no sorry and only the axioms propext, Classical.choice, Quot.sound.",
+    "The reference checker likewise accepts the bridge theorems PEqualNP.Outside.NPHard_mem_P_collapse : ∀ L : Language Bool, PEqualNP.Library.NPHard L → L ∈ PEqualNP.Library.P → PEqualNP.Library.NP ⊆ PEqualNP.Library.P; PEqualNP.Outside.NPComplete_mem_P_iff : ∀ L : Language Bool, PEqualNP.Library.NPComplete L → (L ∈ PEqualNP.Library.P ↔ PEqualNP.Library.P = PEqualNP.Library.NP); and PEqualNP.Outside.NP_reduction_closed : ∀ L₁ L₂ : Language Bool, PEqualNP.Library.PolyTimeReducible L₁ L₂ → L₂ ∈ PEqualNP.Library.NP → L₁ ∈ PEqualNP.Library.NP.",
+    "All helper modules these theorems transitively import outside the pinned PEqualNP.Defs root are included under lean/PEqualNP/Library/ and are byte-identical to the pinned reference commit; no reference definition is redefined. The highest rung claimed is 65 (collapse-relevant bridge); P = NP and NP ⊆ P are not claimed."
   ],
   "experiments": [
     {
       "id": "lean-proof-ladder-check",
       "source": "check.py",
-      "purpose": "Inspect the submitted Lean project for named P/NP ladder targets and run the pequalnp final-target checker when possible.",
+      "purpose": "Check from the submitted bytes that the four target theorems have the exact statements, that no forbidden token or local redefinition occurs, that the helper import closure is complete and byte-identical to the pinned reference commit, and that the recorded reference-checker ACCEPTED runs in evidence/checker-runs.log match the submitted files by MANIFEST sha256; rerun the real checker when Lean is available.",
       "input_schema": {
         "type": "object",
         "properties": {
